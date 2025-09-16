@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 
-function processObject(obj: {}, replaceMap: {}, activeList: string[]) {
+function processObject(obj: {}, replaceMap: {}, activeList: Record<string, string[]>) {
     const replaceMapObj = new Map<string, string>(Object.entries(replaceMap));
 
     let replacedObjStr = JSON.stringify(obj);
@@ -30,8 +30,8 @@ function processObject(obj: {}, replaceMap: {}, activeList: string[]) {
     return result;
 }
 
-export default function generateConfig(options: { enabled?: boolean, outFile: string, origin?: object, replace?: object, active?: string[] }) {
-    const { enabled = true, outFile, origin = {}, replace = {}, active = [] } = options;
+export default function generateConfig(options: { enabled?: boolean, outFile: string, origin?: object, replace?: object, active?: Record<string, string[]> }) {
+    const { enabled = true, outFile, origin = {}, replace = {}, active = {} } = options;
 
     return {
         name: "rollup-plugin-generate-config",
